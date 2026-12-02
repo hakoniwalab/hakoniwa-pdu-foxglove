@@ -29,7 +29,7 @@
     },
     {
       "name": "foxglove_jointstate_publisher",
-      "command": "python3.12",
+      "command": "python3",
       "args": [
         "examples/shadow-hand-jointstate-to-foxglove/shadow_hand_jointstate_to_foxglove.py",
         "--samples",
@@ -81,7 +81,7 @@
     },
     {
       "name": "shadow_hand_sender",
-      "command": "python3.12",
+      "command": "python3",
       "args": [
         "examples/actuators/shadow_hand/send_shadow_hand_targets.py",
         "--duration-sec",
