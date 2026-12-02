@@ -299,12 +299,12 @@ git submodule update --init --recursive
 
 export WORKSPACE_DIR="$(cd .. && pwd -P)"
 export HAKONIWA_CORE_ROOT="${HAKONIWA_CORE_ROOT:-/usr/local/hakoniwa}"
-export HAKO_PYTHON="${HAKO_PYTHON:-python3.12}"
+export HAKO_PYTHON="${HAKO_PYTHON:-python3}"
 export HAKONIWA_ENDPOINT_CORE_FREE_PREFIX="${HAKONIWA_ENDPOINT_CORE_FREE_PREFIX:-$PWD/work/install/endpoint-core-free}"
 export HAKONIWA_ENDPOINT_CORE_PREFIX="${HAKONIWA_ENDPOINT_CORE_PREFIX:-$PWD/work/install/endpoint-core}"
 ```
 
-Python 3.12 is the common Hakoniwa Core/runtime prerequisite defined by the
+Python 3.12 or later (3.14 recommended) is the common Hakoniwa Core/runtime prerequisite defined by the
 Hakoniwa Runtime Primer; this demo only selects that interpreter consistently
 for manifest resolution and Python bindings.
 
@@ -467,9 +467,9 @@ the locally built demo artifacts, selects the locally installed
 `core_callback` Endpoint shared library for the Python sender, and starts the
 launch file through the launcher provided by the installed `hakoniwa-pdu`
 Python package. Following the common Hakoniwa runtime contract, the wrapper
-uses Python 3.12 and verifies that the launcher is importable before starting
+uses Python 3.12 or later and verifies that the launcher is importable before starting
 any asset. Set `HAKO_PYTHON` or `PYTHON_CMD` only when the prepared Python 3.12
-interpreter is not available as `python3.12`.
+or later interpreter is not available as `python3`.
 
 The browser launch composition starts the Shadow Hand plant, the local URDF
 server, the JointState-to-CDR publisher, the SHM-to-TCP bridge, and the bounded

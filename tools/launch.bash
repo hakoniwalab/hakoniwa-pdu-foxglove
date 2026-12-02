@@ -33,7 +33,7 @@ else
     DEFAULT_ENDPOINT_SHARED_LIB="${HAKONIWA_ENDPOINT_CORE_PREFIX}/lib/libhakoniwa_pdu_endpoint_core_callback.so"
 fi
 export HAKO_PDU_ENDPOINT_SHARED_LIB="${HAKO_PDU_ENDPOINT_SHARED_LIB:-${DEFAULT_ENDPOINT_SHARED_LIB}}"
-export PYTHON_CMD="${PYTHON_CMD:-${HAKO_PYTHON:-python3.12}}"
+export PYTHON_CMD="${PYTHON_CMD:-${HAKO_PYTHON:-python3}}"
 
 require_local_artifact() {
     if [ ! -e "$1" ]; then
@@ -51,12 +51,12 @@ require_local_artifact "${HAKO_PDU_ENDPOINT_PYTHON_BUILD_DIR}/hakoniwa_pdu_endpo
 
 if ! "$PYTHON_CMD" -c '
 import sys
-if sys.version_info[:2] != (3, 12):
-    raise SystemExit(f"Hakoniwa Python workflows require Python 3.12, got {sys.version.split()[0]}")
+if sys.version_info.major != 3 or sys.version_info.minor < 12:
+    raise SystemExit(f"Hakoniwa Python workflows require Python 3.12 or later, got {sys.version.split()[0]}")
 import hakoniwa_pdu.apps.launcher.hako_launcher
 '; then
-    echo "ERROR: Hakoniwa Python 3.12 with hakoniwa-pdu is required." >&2
-    echo "Set HAKO_PYTHON or PYTHON_CMD to the prepared Python 3.12 interpreter." >&2
+    echo "ERROR: Hakoniwa Python 3.12 or later with hakoniwa-pdu is required." >&2
+    echo "Set HAKO_PYTHON or PYTHON_CMD to the prepared Python 3.12 or later interpreter." >&2
     exit 1
 fi
 

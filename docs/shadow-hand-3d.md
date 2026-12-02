@@ -101,7 +101,7 @@ and manifest-built Python FFI paths, propagates both Core and Endpoint library
 directories, and invokes:
 
 ```text
-python3.12 -m hakoniwa_pdu.apps.launcher.hako_launcher
+python3 -m hakoniwa_pdu.apps.launcher.hako_launcher
 ```
 
 The browser launch composition starts the Shadow Hand plant, the local URDF
@@ -109,10 +109,10 @@ server on port 8767, the JointState-to-CDR publisher, the SHM-to-TCP bridge, and
 the bounded hand-motion sender. It then advances the registered composition
 through `hako-cmd start`.
 
-Python 3.12 is a common Hakoniwa runtime requirement, not a Shadow Hand-specific
-condition. The wrapper defaults to `python3.12`, verifies the interpreter
+Python 3.12 or later (3.14 recommended) is a common Hakoniwa runtime requirement, not a Shadow Hand-specific
+condition. The wrapper defaults to `python3`, verifies the interpreter
 version and launcher import, and accepts `HAKO_PYTHON` or `PYTHON_CMD` when the
-prepared Python 3.12 interpreter has a non-default path.
+prepared Python 3.12 or later interpreter has a non-default path.
 
 Expected evidence includes:
 
